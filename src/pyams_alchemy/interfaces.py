@@ -91,7 +91,7 @@ class IAlchemyEngineUtility(IAttributeAnnotatable):
                     required=True,
                     default=True)
 
-    def get_engine(self, use_pool=True):
+    def get_engine(self, use_pool=True, **kwargs):
         """Get SQLAlchemy engine"""
 
     def clear_engine(self):

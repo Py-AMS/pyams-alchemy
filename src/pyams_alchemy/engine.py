@@ -140,10 +140,11 @@ class AlchemyEngineUtility:  # pylint: disable=too-many-instance-attributes
         if (key != '_v_engine') and hasattr(self, '_v_engine'):
             delattr(self, '_v_engine')
 
-    def get_engine(self, use_pool=True):
+    def get_engine(self, use_pool=True, **kwargs):
         """SQLAlchemy engine getter"""
         kw = {}  # pylint: disable=invalid-name
         kw.update(self.kw)
+        kw.update(kwargs)
         if not (use_pool and self.use_pool):
             # Always create a new engine when pooling is disabled to help engine disposal
             return create_engine(self.dsn,
