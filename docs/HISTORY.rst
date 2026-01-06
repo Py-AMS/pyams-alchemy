@@ -1,6 +1,11 @@
 Changelog
 =========
 
+2.4.0
+-----
+ - added optional arguments support to engine getter
+ - added PyAMS monitoring extension
+
 2.3.3
 -----
  - packaging issue
