@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE 1.0\n"
-"POT-Creation-Date: 2025-06-27 18:01+0200\n"
+"POT-Creation-Date: 2026-12-08 17:27+0100\n"
 "PO-Revision-Date: 2022-08-26 08:53+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -109,15 +109,19 @@ msgstr "Gérer les connexions SQL"
 msgid "SQL engines manager (role)"
 msgstr "Gestionnaire SQL (role)"
 
-#: src/pyams_alchemy/zmi/__init__.py:42
+#: src/pyams_alchemy/zmi/__init__.py:44
 msgid "SQL connections"
 msgstr "Connexions SQL"
 
-#: src/pyams_alchemy/zmi/__init__.py:81 src/pyams_alchemy/zmi/__init__.py:125
+#: src/pyams_alchemy/zmi/__init__.py:83 src/pyams_alchemy/zmi/__init__.py:145
 msgid "SQL engines"
 msgstr "Connexions SQL"
 
-#: src/pyams_alchemy/zmi/__init__.py:127
+#: src/pyams_alchemy/zmi/__init__.py:120
+msgid "SQL engine"
+msgstr "Moteur SQL"
+
+#: src/pyams_alchemy/zmi/__init__.py:147
 msgid "List of SQL engines"
 msgstr "Liste des connexions SQL"
 
@@ -125,66 +129,66 @@ msgstr "Liste des connexions SQL"
 msgid "An SQLAlchemy engine is already registered with this name!"
 msgstr "Une connexion SQL a déjà été enregistrée avec ce nom !"
 
-#: src/pyams_alchemy/zmi/engine.py:97
+#: src/pyams_alchemy/zmi/engine.py:98
 msgid "Add SQL engine"
 msgstr "Ajouter une connexion SQL"
 
-#: src/pyams_alchemy/zmi/engine.py:112 src/pyams_alchemy/zmi/engine.py:230
+#: src/pyams_alchemy/zmi/engine.py:113 src/pyams_alchemy/zmi/engine.py:232
 msgid "New SQL engine"
 msgstr "Nouvelle connexion"
 
-#: src/pyams_alchemy/zmi/engine.py:113
+#: src/pyams_alchemy/zmi/engine.py:114
 msgid "New engine properties"
 msgstr "Propriétés de la connexion"
 
-#: src/pyams_alchemy/zmi/engine.py:140 src/pyams_alchemy/zmi/engine.py:175
+#: src/pyams_alchemy/zmi/engine.py:141 src/pyams_alchemy/zmi/engine.py:176
 #, python-format
 msgid "SQL engine: {}"
 msgstr "Connexion : {}"
 
-#: src/pyams_alchemy/zmi/engine.py:177
+#: src/pyams_alchemy/zmi/engine.py:178
 msgid "SQL engine properties"
 msgstr "Propriétés de la connexion SQL"
 
-#: src/pyams_alchemy/zmi/engine.py:216
+#: src/pyams_alchemy/zmi/engine.py:218
 msgid "Clone SQL engine"
 msgstr "Dupliquer la connexion"
 
-#: src/pyams_alchemy/zmi/engine.py:231
+#: src/pyams_alchemy/zmi/engine.py:233
 msgid "Clone SQL connection"
 msgstr "Dupliquer une connexion SQL"
 
-#: src/pyams_alchemy/zmi/test.py:59
+#: src/pyams_alchemy/zmi/test.py:65
 msgid "Test engine"
 msgstr "Test SQL"
 
-#: src/pyams_alchemy/zmi/test.py:72 src/pyams_alchemy/task/__init__.py:50
+#: src/pyams_alchemy/zmi/test.py:78 src/pyams_alchemy/task/__init__.py:52
 msgid "SQL query"
 msgstr "Requête SQL"
 
-#: src/pyams_alchemy/zmi/test.py:73
+#: src/pyams_alchemy/zmi/test.py:79
 msgid "Enter valid SQL code; WARNING: query will NOT be committed!!"
 msgstr ""
 "Veuillez saisir un code SQL valide ; ATTENTION : la transaction ne sera pas "
 "validée en cas de mise à jour !!"
 
-#: src/pyams_alchemy/zmi/test.py:81
+#: src/pyams_alchemy/zmi/test.py:87
 msgid "Execute query"
 msgstr "Exécuter la requête"
 
-#: src/pyams_alchemy/zmi/test.py:84
+#: src/pyams_alchemy/zmi/test.py:90
 msgid "Close"
 msgstr "Fermer"
 
-#: src/pyams_alchemy/zmi/test.py:94
+#: src/pyams_alchemy/zmi/test.py:100
 msgid "SQL test"
 msgstr "Test SQL"
 
-#: src/pyams_alchemy/zmi/test.py:117
+#: src/pyams_alchemy/zmi/test.py:140
 msgid "Test SQLAlchemy engine"
 msgstr "Test de la connexion SQL"
 
-#: src/pyams_alchemy/zmi/test.py:251
+#: src/pyams_alchemy/zmi/test.py:182 src/pyams_alchemy/zmi/test.py:313
 #, python-format
 msgid ""
 "Request results contains more than {batch} records; only the first records "
@@ -193,28 +197,24 @@ msgstr ""
 "La requête a renvoyé plus de {batch} résultats ; seuls les premiers "
 "enregistrement sont affichés."
 
-#: src/pyams_alchemy/zmi/test.py:272
-msgid "SQLAlchemy engine test"
-msgstr "Test de la connexion SQL"
-
-#: src/pyams_alchemy/zmi/test.py:274
+#: src/pyams_alchemy/zmi/test.py:200
 msgid "SQL query results"
 msgstr "Résultats de la requête SQL"
 
-#: src/pyams_alchemy/task/interfaces.py:31
+#: src/pyams_alchemy/task/interfaces.py:35
 msgid "SQL session name"
 msgstr "Nom de la connexion"
 
-#: src/pyams_alchemy/task/interfaces.py:32
+#: src/pyams_alchemy/task/interfaces.py:36
 msgid "Name of the SQLAlchemy engine used to access database"
 msgstr ""
 "Nom de la connexion SQLAlchemy enregistrée pour accéder à la base de données"
 
-#: src/pyams_alchemy/task/interfaces.py:36
+#: src/pyams_alchemy/task/interfaces.py:40
 msgid "SQL query text"
 msgstr "Requête SQL"
 
-#: src/pyams_alchemy/task/interfaces.py:37
+#: src/pyams_alchemy/task/interfaces.py:41
 msgid ""
 "You can include dynamic fragments into your SQL code using PyAMS text "
 "renderers rules (see documentation)"
@@ -223,38 +223,39 @@ msgstr ""
 "les règles des outils de formatage de texte proposés par PyAMS (Cf "
 "documentation)"
 
-#: src/pyams_alchemy/task/interfaces.py:41
+#: src/pyams_alchemy/task/interfaces.py:45
 msgid "Query params"
 msgstr "Paramètres de la requête"
 
-#: src/pyams_alchemy/task/interfaces.py:42
+#: src/pyams_alchemy/task/interfaces.py:46
 msgid ""
 "Query parameters can be entered in JSON format as a simple object or as a "
 "list of objects"
 msgstr ""
-"Vous pouvez fournir les paramètres de la requête au format JSON, sous la forme "
-"d'un objet unique ou d'une liste d'objets"
+"Vous pouvez fournir les paramètres de la requête au format JSON, sous la "
+"forme d'un objet unique ou d'une liste d'objets"
 
-#: src/pyams_alchemy/task/interfaces.py:46
+#: src/pyams_alchemy/task/interfaces.py:50
+msgid "Output format"
+msgstr "Format de sortie"
+
+#: src/pyams_alchemy/task/interfaces.py:51
+msgid "Format into which query output should be returned"
+msgstr "Format dans lequel le résultat de la requête doit être renvoyé"
+
+#: src/pyams_alchemy/task/interfaces.py:56
 msgid "Log output"
 msgstr "Intégrer le résultat dans l'historique"
 
-#: src/pyams_alchemy/task/interfaces.py:47
+#: src/pyams_alchemy/task/interfaces.py:57
 msgid ""
 "If 'no', output will be available as input values inside a pipeline but "
 "won't be logged into task execution report"
 msgstr ""
-"Si 'non', les résultats de la requête ne seront pas intégrés dans l'historique "
-"d'exécution de la tâche ; ces résultats pourront toujours être utilisés comme paramètres "
-"d'entrée d'une autre tâche dans le cas d'un pipeline"
-
-#: src/pyams_alchemy/task/interfaces.py:52
-msgid "Output format"
-msgstr "Format de sortie"
-
-#: src/pyams_alchemy/task/interfaces.py:53
-msgid "Format into which query output should be returned"
-msgstr "Format dans lequel le résultat de la requête doit être renvoyé"
+"Si 'non', les résultats de la requête ne seront pas intégrés dans "
+"l'historique d'exécution de la tâche ; ces résultats pourront toujours être "
+"utilisés comme paramètres d'entrée d'une autre tâche dans le cas d'un "
+"pipeline"
 
 #: src/pyams_alchemy/task/zmi/__init__.py:53
 msgid "SQL task settings"
@@ -268,6 +269,9 @@ msgstr "Pas de connexion sélectionnée"
 #: src/pyams_alchemy/task/zmi/__init__.py:88
 msgid "Add SQL query..."
 msgstr "Requête SQL"
+
+#~ msgid "SQLAlchemy engine test"
+#~ msgstr "Test de la connexion SQL"
 
 #~ msgid "Encoding"
 #~ msgstr "Encodage"

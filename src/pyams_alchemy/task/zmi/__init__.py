@@ -17,7 +17,7 @@ This module provides management components for SQLAlchemy tasks.
 
 from zope.interface import alsoProvides, implementer
 
-from pyams_alchemy.task import AlchemyTask, IAlchemyTask
+from pyams_alchemy.task import ALCHEMY_TASK_ICON_CLASS, AlchemyTask, IAlchemyTask
 from pyams_alchemy.task.interfaces import IAlchemyTaskInfo
 from pyams_form.ajax import ajax_form_config
 from pyams_form.field import Fields
@@ -29,7 +29,7 @@ from pyams_scheduler.interfaces import MANAGE_TASKS_PERMISSION
 from pyams_scheduler.interfaces.folder import ITaskContainer
 from pyams_scheduler.task.zmi import BaseTaskAddForm, BaseTaskEditForm
 from pyams_scheduler.task.zmi.interfaces import ITaskInnerEditForm
-from pyams_scheduler.zmi import TaskContainerTable
+from pyams_scheduler.zmi.interfaces import ITaskContainerView
 from pyams_skin.viewlet.menu import MenuItem
 from pyams_utils.adapter import adapter_config
 from pyams_utils.interfaces.data import IObjectData
@@ -79,13 +79,15 @@ class AlchemyTaskFormInfo(GroupManager):
 
 
 @viewlet_config(name='add-sql-task.menu',
-                context=ITaskContainer, layer=IAdminLayer, view=TaskContainerTable,
+                context=ITaskContainer, layer=IAdminLayer, view=ITaskContainerView,
                 manager=IContextAddingsViewletManager, weight=100,
                 permission=MANAGE_TASKS_PERMISSION)
 class AlchemyTaskAddMenu(MenuItem):
     """SQLAlchemy task add menu"""
 
     label = _("Add SQL query...")
+    icon_class = ALCHEMY_TASK_ICON_CLASS
+
     href = 'add-sql-task.html'
     modal_target = True
 

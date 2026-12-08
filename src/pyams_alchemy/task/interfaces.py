@@ -15,14 +15,18 @@
 This module defines common interfaces of SQLAlchemy scheduler task.
 """
 
-__docformat__ = 'restructuredtext'
-
 from zope.interface import Interface
 from zope.schema import Bool, Choice, Text
 
-from pyams_alchemy import _
 from pyams_alchemy.interfaces import ALCHEMY_CONVERTERS_VOCABULARY, ALCHEMY_ENGINES_VOCABULARY
 from pyams_scheduler.interfaces import ITask
+
+__docformat__ = 'restructuredtext'
+
+from pyams_alchemy import _
+
+
+ALCHEMY_TASK_ICON_CLASS = 'fas fa-database'
 
 
 class IAlchemyTaskInfo(Interface):
@@ -52,7 +56,7 @@ class IAlchemyTaskInfo(Interface):
     log_output = Bool(title=_("Log output"),
                       description=_("If 'no', output will be available as input values inside a pipeline "
                                     "but won't be logged into task execution report"),
-                      required=True,
+                      required=False,
                       default=True)
 
 

@@ -22,6 +22,7 @@ from zope.interface import Interface, Invalid, implementer
 from pyams_alchemy.interfaces import IAlchemyEngineUtility, IAlchemyManager, \
     MANAGE_SQL_ENGINES_PERMISSION
 from pyams_alchemy.zmi import AlchemyManagerEnginesTable
+from pyams_alchemy.zmi.interfaces import IAlchemyManagerEnginesTable, IAlchemyManagerEnginesView
 from pyams_form.ajax import ajax_form_config
 from pyams_form.field import Fields
 from pyams_form.interfaces import DISPLAY_MODE
@@ -37,8 +38,7 @@ from pyams_utils.registry import query_utility
 from pyams_utils.traversing import get_parent
 from pyams_viewlet.viewlet import viewlet_config
 from pyams_zmi.form import AdminModalAddForm, AdminModalEditForm
-from pyams_zmi.helper.event import get_json_table_row_add_callback, \
-    get_json_table_row_refresh_callback
+from pyams_zmi.helper.event import get_json_table_row_add_event, get_json_table_row_refresh_event
 from pyams_zmi.interfaces import IAdminLayer, IObjectLabel, TITLE_SPAN_BREAK
 from pyams_zmi.interfaces.form import IFormTitle
 from pyams_zmi.interfaces.table import ITableElementEditor
@@ -76,9 +76,10 @@ class AlchemyEngineAddFormRenderer(ContextRequestViewAdapter):
             return None
         manager = get_parent(self.context, IAlchemyManager)
         return {
-            'callbacks': [
-                get_json_table_row_add_callback(manager, self.request,
-                                                AlchemyManagerEnginesTable, changes)
+            'status': 'success',
+            '@myams.events': [
+                get_json_table_row_add_event(manager, self.request,
+                                             AlchemyManagerEnginesTable, changes)
             ]
         }
 
@@ -88,7 +89,7 @@ class AlchemyEngineAddFormRenderer(ContextRequestViewAdapter):
 #
 
 @viewlet_config(name='add-sql-engine.menu',
-                context=IAlchemyManager, layer=IAdminLayer, view=AlchemyManagerEnginesTable,
+                context=IAlchemyManager, layer=IAdminLayer, view=IAlchemyManagerEnginesView,
                 manager=IToolbarViewletManager, weight=10,
                 permission=MANAGE_SQL_ENGINES_PERMISSION)
 class AlchemyEngineAddAction(ContextAddAction):
@@ -196,9 +197,10 @@ class AlchemyEngineEditFormAJAXRenderer(ContextRequestViewAdapter):
             return None
         manager = get_parent(self.context, IAlchemyManager)
         return {
-            'callbacks': [
-                get_json_table_row_refresh_callback(manager, self.request,
-                                                    AlchemyManagerEnginesTable, self.context)
+            'status': 'success',
+            '@myams.events': [
+                get_json_table_row_refresh_event(manager, self.request,
+                                                 AlchemyManagerEnginesTable, self.context)
             ]
         }
 
@@ -208,7 +210,7 @@ class AlchemyEngineEditFormAJAXRenderer(ContextRequestViewAdapter):
 #
 
 @adapter_config(name='clone',
-                required=(IAlchemyManager, IAdminLayer, AlchemyManagerEnginesTable),
+                required=(IAlchemyManager, IAdminLayer, IAlchemyManagerEnginesTable),
                 provides=IColumn)
 class AlchemyEngineCloneColumn(ActionColumn):
     """SQLAlchemy engine clone column"""

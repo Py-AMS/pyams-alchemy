@@ -62,12 +62,12 @@ class IAlchemyEngineUtility(IAttributeAnnotatable):
 
     echo = Bool(title=_('Echo SQL?'),
                 description=_("Log all SQL statements to system logger"),
-                required=True,
+                required=False,
                 default=False)
 
     use_pool = Bool(title=_("Use connections pool?"),
                     description=_("If 'no', collections pooling will be disabled"),
-                    required=True,
+                    required=False,
                     default=True)
 
     pool_size = Int(title=_("Pool size"),
@@ -82,13 +82,13 @@ class IAlchemyEngineUtility(IAttributeAnnotatable):
 
     echo_pool = Bool(title=_("Echo pool?"),
                      description=_("Log all pool checkouts/checkins to system logger?"),
-                     required=True,
+                     required=False,
                      default=False)
 
     twophase = Bool(title=_("Two-phases commit?"),
                     description=_("Disable this option if two-phases commits should be "
                                   "disabled (for SQLite for example)"),
-                    required=True,
+                    required=False,
                     default=True)
 
     def get_engine(self, use_pool=True, **kwargs):

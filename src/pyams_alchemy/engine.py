@@ -17,7 +17,7 @@ This module defines main SQLAlchemy integration features.
 
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from threading import Lock, Thread
 
 from persistent import Persistent
@@ -81,7 +81,7 @@ def handle_pool_checkin(connection, record):
     with CONNECTIONS_LOCK:
         LOGGER.debug("Setting inactivity timestamp for checked-in connection "
                      "{0!r} ({1!r})".format(connection, record))
-        CONNECTIONS_TIMESTAMP[record] = datetime.utcnow()
+        CONNECTIONS_TIMESTAMP[record] = datetime.now(timezone.utc)
 
 
 class ConnectionCleanerThread(Thread):
@@ -97,7 +97,7 @@ class ConnectionCleanerThread(Thread):
 
     def run(self):
         while True:
-            now = datetime.utcnow()
+            now = datetime.now(timezone.utc)
             for connection, value in list(CONNECTIONS_TIMESTAMP.items()):
                 delta = now - value
                 if delta.total_seconds() > self.timeout:

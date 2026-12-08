@@ -7,7 +7,9 @@ Introduction
 
 This package is composed of a set of utility functions, usable into any Pyramid application.
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
+
     >>> config = setUp(hook_zca=True)
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'
     >>> config.registry.settings['pyams_alchemy.cleaner.timeout'] = 'off'
@@ -142,17 +144,21 @@ We can create tasks which doesn't return any result:
     SQL query:
     <BLANKLINE>
     <BLANKLINE>
-    ```
+    <pre><code>
     create table TEST1 (id integer)
-    ```
+    </code></pre>
     <BLANKLINE>
     SQL query returned no result.
+    <BLANKLINE>
     <BLANKLINE>
 
     >>> print(report.getvalue())
     <h3>SQL query output</h3>
     <p>SQL query:</p>
-    <p><code>create table TEST1 (id integer)</code></p>
+    <pre><code>
+    create table TEST1 (id integer)
+    </code></pre>
+    <BLANKLINE>
     <p>SQL query returned no result.</p>
 
 Tasks should also handle SQL errors correctly:
@@ -171,20 +177,22 @@ Tasks should also handle SQL errors correctly:
     SQL query:
     <BLANKLINE>
     <BLANKLINE>
-    ```
+    <pre><code>
     select * from MISSING_TABLE
-    ```
+    </code></pre>
     <BLANKLINE>
     **An SQL error occurred**
     <BLANKLINE>
     <BLANKLINE>
-    ```
+    <pre><code>
     Traceback (most recent call last):
     ...
     sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: MISSING_TABLE
     [SQL: select * from MISSING_TABLE]
     (Background on this error at: https://sqlalche.me/...)
-    ```
+    </code></pre>
+    <BLANKLINE>
+    <BLANKLINE>
 
 Please note that SQL tasks query can also use PyAMS text renderers:
 

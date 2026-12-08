@@ -18,9 +18,7 @@ any SQL command execution.
 
 import json
 import pprint
-import re
 import sys
-import traceback
 from datetime import datetime, timezone
 
 from sqlalchemy.exc import ResourceClosedError, SQLAlchemyError
@@ -30,12 +28,12 @@ from zope.schema.fieldproperty import FieldProperty
 
 from pyams_alchemy.engine import get_user_session
 from pyams_alchemy.interfaces import IAlchemyConverter
-from pyams_alchemy.task.interfaces import IAlchemyTask
+from pyams_alchemy.task.interfaces import ALCHEMY_TASK_ICON_CLASS, IAlchemyTask
 from pyams_scheduler.interfaces.task import TASK_STATUS_EMPTY, TASK_STATUS_FAIL, TASK_STATUS_OK
 from pyams_scheduler.interfaces.task.pipeline import IPipelineOutput
 from pyams_scheduler.interfaces.task.report import ITaskResultReportInfo
 from pyams_scheduler.task import Task
-from pyams_utils.adapter import ContextRequestAdapter, adapter_config
+from pyams_utils.adapter import adapter_config
 from pyams_utils.dict import merge_dict
 from pyams_utils.factory import factory_config
 from pyams_utils.registry import get_pyramid_registry, get_utility
@@ -52,7 +50,7 @@ class AlchemyTask(Task):
     """SQLAlchemy task"""
 
     label = _("SQL query")
-    icon_class = 'fas fa-database'
+    icon_class = ALCHEMY_TASK_ICON_CLASS
 
     session_name = FieldProperty(IAlchemyTask['session_name'])
     query = FieldProperty(IAlchemyTask['query'])
